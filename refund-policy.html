@@ -45,16 +45,24 @@
         </nav>
         <nav class="bottom-header">
             <ul class="header-brand">
-                <li class="brand-logo">
-                    <img src="img/logo/logo.png" alt="">
-                    <h4 class="brand-name">MV Enterprises</h4>
-                </li>
+                <a href="index.html">
+                    <li class="brand-logo">
+                        <img src="img/logo/logo.png" alt="Maa Vindhyavasini Enterprises Logo">
+                        <div class="logo-text">
+                            <span class="logo-title">Maa Vindhyavasini</span>
+                            <span class="logo-subtitle">Enterprises</span>
+                        </div>
+                    </li>
+                </a>
             </ul>
 
 
-            <ul class="header-menu">
+                                    <ul class="header-menu">
                 <a href="index.html">
                     <li style="color: #d50000;">Home</li>
+                </a>
+                <a href="our-ventures.html">
+                    <li>Our Ventures</li>
                 </a>
                 <a href="about.html">
                     <li>About Us</li>
@@ -62,15 +70,18 @@
                 <div class="dropdown-container">
                     <a href="partner.html">
                         <li>Partner</li>
-                    </a>   
-                   <ul class="dropdown-menu">
+                    </a>
+                    <ul class="dropdown-menu">
                         <li><a href="partner.html#somany">Somany</a></li>
                         <li><a href="partner.html#anchor">Anchor</a></li>
                         <li><a href="partner.html#fybros">Fybros</a></li>
                         <li><a href="partner.html#birla">Birla NU</a></li>
                         <li><a href="partner.html#crompton">Crompton</a></li>
-                    </ul>   
+                    </ul>
                 </div>
+                <a href="e-visiting-card.html">
+                    <li>E-Visiting Card</li>
+                </a>
                 <a href="contact.html">
                     <li>Contact Us</li>
                 </a>
@@ -183,5 +194,22 @@
     });
 });
 </script>
+<script>
+    function preventNavOverlap() {
+        const header = document.querySelector('header');
+        const breadcrumb = document.querySelector('.breadcrumb');
+        
+        if (header && breadcrumb) {
+            const headerHeight = header.offsetHeight;
+            // Pushes the breadcrumb down by the exact height of the header
+            breadcrumb.style.marginTop = `${headerHeight}px`; 
+        }
+    }
+
+    // Run on load and whenever the window resizes
+    window.addEventListener("load", preventNavOverlap);
+    window.addEventListener("resize", preventNavOverlap);
+</script>
+
 </body>
 </html>

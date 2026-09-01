@@ -7,28 +7,419 @@
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <title>MV Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>MV Enterprises | Place Order</title>
     <link rel="icon" href="img/logo/logo.png">
+    
+    <!-- Link to your main style.css -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="place-order.css">
+    
+    <!-- PROFESSIONAL UI & OVERLAP FIX ARCHITECTURE -->
+    <style>
+        /* Base & Reset with explicit padding to clear fixed header */
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            padding-top: 130px; /* Clears fixed top & bottom header height */
+        }
+
+        /* Order Section Layout */
+        .order-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .order-section {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        /* Sidebar - Categories */
+        .order-child-1 {
+            flex: 0 0 300px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 140px;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .category-item {
+            text-align: center;
+            padding: 15px 10px;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fff;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-item:hover {
+            border-color: #d50000;
+            box-shadow: 0 4px 10px rgba(213, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .category-item img {
+            max-width: 40px;
+            margin-bottom: 10px;
+        }
+
+        .category-item p {
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0;
+            color: #555;
+        }
+
+        /* Main Content - Products & Form */
+        .order-child-2 {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Product Cards */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            min-height: 200px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            text-align: center;
+            border: 1px solid #e0e6ed;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        button.product-add, button.product-remove {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button.product-add {
+            background-color: #f4f7f6;
+            color: #2c3e50;
+        }
+
+        button.product-add:hover {
+            background-color: #d50000;
+            color: #fff;
+        }
+
+        button.product-remove {
+            background-color: #ffeaea;
+            color: #d50000;
+            margin-top: 10px;
+        }
+
+        button.product-remove:hover {
+            background-color: #d50000;
+            color: #fff;
+        }
+
+        /* Selected Products List */
+        .selected-product {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .selected-product .product-card {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            text-align: left;
+            height: auto;
+        }
+
+        .selected-product .product-card img {
+            height: 50px;
+            width: 50px;
+            margin: 0;
+        }
+
+        .product-qty-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .product-qty-input {
+            width: 60px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Poppins';
+        }
+
+        .custom-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            left: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+            width: 60px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .custom-dropdown div {
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .custom-dropdown div:hover {
+            background: #f4f7f6;
+        }
+
+        /* Form UI */
+        .form-wrapper {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e0e6ed;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d9e2;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fafbfc;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #d50000;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(213, 0, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Validation UI */
+        .form-group input.error, .form-group select.error, .form-group textarea.error {
+            border-color: #d50000;
+            background-color: #fffafb;
+        }
+
+        .error-msg {
+            color: #d50000;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.has-error .error-msg {
+            display: block;
+        }
+
+        .cart-error {
+            background: #ffeaea;
+            color: #d50000;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #f5c2c7;
+            display: none;
+        }
+
+        /* Buttons */
+        .order-btn {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: flex-end;
+            grid-column: span 2;
+        }
+
+        .order-button {
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+        }
+
+        .order-button[type="reset"] {
+            background-color: #e0e6ed;
+            color: #333;
+        }
+
+        .order-button[type="reset"]:hover {
+            background-color: #cbd5e1;
+        }
+
+        .order-button[type="submit"] {
+            background-color: #d50000;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(213, 0, 0, 0.2);
+        }
+
+        .order-button[type="submit"]:hover {
+            background-color: #b30000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(213, 0, 0, 0.3);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            body {
+                padding-top: 100px;
+            }
+            .order-section {
+                flex-direction: column;
+            }
+            .order-child-1 {
+                flex: none;
+                width: 100%;
+                position: relative;
+                top: 0;
+                box-sizing: border-box;
+            }
+            .category-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width, .order-btn {
+                grid-column: span 1;
+            }
+            .selected-product .product-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .product-qty-container {
+                justify-content: center;
+                width: 100%;
+            }
+            button.product-remove {
+                margin-top: 0;
+                width: auto;
+                padding: 8px 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <!-- ---------------------------------------------------------header navbar-------------------------------------------------------------------- -->
+    <!-- Header Navbar -->
     <header>
         <nav class="top-header">
             <ul class="top-header-ul contact">
                 <a href="tel:9798280427">
                     <li><i class="fa-solid fa-headset" style="color: #ffffff;"></i> +91 9798280427,</li>
                 </a>
-                <a href="tel: 7543030753">
+                <a href="tel:7543030753">
                     <li> 7543030753</li>
                 </a>
                 <a href="mailto:maa.v.enterprises123@gmail.com">
                     <li><i class="fa-solid fa-envelope" style="color: #ffffff;"></i> maa.v.enterprises123@gmail.com</li>
                 </a>
-
             </ul>
             <ul class="top-header-ul icon">
                 <a href="https://www.instagram.com/mv_enterprises1/">
@@ -47,16 +438,23 @@
         </nav>
         <nav class="bottom-header">
             <ul class="header-brand">
-                <li class="brand-logo">
-                    <img src="img/logo/logo.png" alt="">
-                    <h4 class="brand-name">MV Enterprises</h4>
-                </li>
+                <a href="index.html">
+                    <li class="brand-logo">
+                        <img src="img/logo/logo.png" alt="Maa Vindhyavasini Enterprises Logo">
+                        <div class="logo-text">
+                            <span class="logo-title">Maa Vindhyavasini</span>
+                            <span class="logo-subtitle">Enterprises</span>
+                        </div>
+                    </li>
+                </a>
             </ul>
-
 
             <ul class="header-menu">
                 <a href="index.html">
                     <li>Home</li>
+                </a>
+                <a href="our-ventures.html">
+                    <li>Our Ventures</li>
                 </a>
                 <a href="about.html">
                     <li>About Us</li>
@@ -73,14 +471,16 @@
                         <li><a href="partner.html#crompton">Crompton</a></li>
                     </ul>
                 </div>
+                <a href="e-visiting-card.html">
+                    <li>E-Visiting Card</li>
+                </a>
                 <a href="contact.html">
                     <li>Contact Us</li>
                 </a>
                 <a href="place-order.html">
-                    <li style="color: #d50000;">Place Order</li>
+                    <li style="color: #d50000; font-weight: 600;">Place Order</li>
                 </a>
             </ul>
-
 
             <div class="menu-toggle">
                 <div class="hamburger">
@@ -91,150 +491,126 @@
             </div>
         </nav>
     </header>
-    <!-- ---------------------------------------------------------breadcrumb----------------------------------------------------------------- -->
 
-    <div class="breadcrumb">
-        <h1>Place Your Order</h1>
-        <p>Fill the form to order our quality products.</p>
-        <ul>
-            <li><a href="index.html" class="bread-home">Home</a></li>
-            <li><a href="place-order.html">/ Place Order</a></li>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" style="background: #f1f3f5; padding: 30px 20px; text-align: center; border-bottom: 1px solid #e0e6ed;">
+        <h1 style="margin: 0 0 10px 0; font-size: 28px; color: #2c3e50;">Place Your Order</h1>
+        <p style="margin: 0 0 15px 0; color: #666; font-size: 14px;">Fill the form to order our quality products.</p>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 10px; font-size: 13px;">
+            <li><a href="index.html" class="bread-home" style="color: #d50000; text-decoration: none;">Home</a></li>
+            <li style="color: #777;">/ Place Order</li>
         </ul>
     </div>
 
-    <!-- ---------------------------------------------------------order container-------------------------------------------------------------------- -->
+    <!-- Order Container -->
     <div class="order-container">
         <div class="order-section">
-            <div class="order-child order-child-1">
-                <div class="category-section">
-                    <h2>Select Category:</h2>
-                    <div class="category-container">
-                        <a href="#product">
-                            <div class="category-item" data-category="cpfitting">
-                                <img src="img/brand-icon/cp-fitting.png" alt="CP Fitting">
-                                <p>CP Fitting</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="sanitaryware">
-                                <img src="img/brand-icon/sanitary.png" alt="Sanitaryware">
-                                <p>Sanitaryware</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="fan">
-                                <img src="img/brand-icon/fan.png" alt="Fan">
-                                <p>Fan</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="wire">
-                                <img src="img/brand-icon/wire.png" alt="Wire">
-                                <p>Wire</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="light">
-                                <img src="img/brand-icon/light.png" alt="Light">
-                                <p>Light</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="accessories">
-                                <img src="img/brand-icon/accessories.png" alt="Accessories">
-                                <p>Accessories</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="circuit">
-                                <img src="img/brand-icon/circuit-switch.png" alt="Circuit Switches">
-                                <p>Circuit Switches</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="pipe">
-                                <img src="img/brand-icon/pipe.png" alt="Pipe">
-                                <p>Pipe</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="fitting">
-                                <img src="img/brand-icon/fitting.png" alt="Fitting">
-                                <p>Fitting</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="tank">
-                                <img src="img/brand-icon/tank.png" alt="Tank">
-                                <p>Tank</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="pump">
-                                <img src="img/brand-icon/pump.png" alt="Pump">
-                                <p>Pump</p>
-                            </div>
-                        </a>
-                        <a href="#product">
-                            <div class="category-item" data-category="homeappliance">
-                                <img src="img/brand-icon/home-appliance.png" alt="Home Appliance">
-                                <p>Home Appliance</p>
-                            </div>
-                        </a>
-                    </div>
+            
+            <!-- Left Sidebar: Categories -->
+            <div class="order-child-1">
+                <h2 class="section-title">Categories</h2>
+                <div class="category-container">
+                    <a href="#product" class="category-item" data-category="cpfitting"><img src="img/brand-icon/cp-fitting.png" alt="CP Fitting"><p>CP Fitting</p></a>
+                    <a href="#product" class="category-item" data-category="sanitaryware"><img src="img/brand-icon/sanitary.png" alt="Sanitaryware"><p>Sanitaryware</p></a>
+                    <a href="#product" class="category-item" data-category="fan"><img src="img/brand-icon/fan.png" alt="Fan"><p>Fan</p></a>
+                    <a href="#product" class="category-item" data-category="wire"><img src="img/brand-icon/wire.png" alt="Wire"><p>Wire</p></a>
+                    <a href="#product" class="category-item" data-category="light"><img src="img/brand-icon/light.png" alt="Light"><p>Light</p></a>
+                    <a href="#product" class="category-item" data-category="accessories"><img src="img/brand-icon/accessories.png" alt="Accessories"><p>Accessories</p></a>
+                    <a href="#product" class="category-item" data-category="circuit"><img src="img/brand-icon/circuit-switch.png" alt="Circuit Switches"><p>Circuit</p></a>
+                    <a href="#product" class="category-item" data-category="pipe"><img src="img/brand-icon/pipe.png" alt="Pipe"><p>Pipe</p></a>
+                    <a href="#product" class="category-item" data-category="fitting"><img src="img/brand-icon/fitting.png" alt="Fitting"><p>Fitting</p></a>
+                    <a href="#product" class="category-item" data-category="tank"><img src="img/brand-icon/tank.png" alt="Tank"><p>Tank</p></a>
+                    <a href="#product" class="category-item" data-category="pump"><img src="img/brand-icon/pump.png" alt="Pump"><p>Pump</p></a>
+                    <a href="#product" class="category-item" data-category="homeappliance"><img src="img/brand-icon/home-appliance.png" alt="Home Appliance"><p>Appliance</p></a>
                 </div>
             </div>
-            <div class="order-child order-child-2" id="product">
-                <h2>Available Brand Products</h2>
-                <div class="product-container" id="product-list">
-                    <!-- Product cards will be inserted here dynamically -->
-                    <div class="product-card" id="product-template" style="display: none;">
-                        <!-- <img src="" alt="Product image">
-                        <p class="product-name"></p>
-                        <button class="product-add">Add</button> -->
+            
+            <!-- Right Content: Products & Form -->
+            <div class="order-child-2" id="product">
+                
+                <!-- Product Selection Area -->
+                <div>
+                    <h2 class="section-title">Brand Products</h2>
+                    <div class="product-container" id="product-list">
+                        <p style="color: #777; width: 100%; text-align: center; padding: 40px 0;">← Please select a category to view products.</p>
                     </div>
                 </div>
-                <h2>Selected Products</h2>
-                <form action="https://api.web3forms.com/submit" method="POST" id="orderForm">
-                    <!-- API Access Key -->
-                    <input type="hidden" name="access_key" value="833b3069-64b6-4fbe-a2a5-d441c67a3314">
-
-                    <!-- Hidden input to store selected products -->
-                    <input type="hidden" id="selected-products-data" name="Selected Products">
-
+                
+                <!-- Selected Products (Cart) -->
+                <div>
+                    <h2 class="section-title">Your Selection</h2>
+                    <div id="cart-error" class="cart-error"><i class="fas fa-exclamation-circle"></i> Please add at least one product before submitting.</div>
                     <div class="selected-product" id="selected-products">
-                        <!-- selected product content will show here -->
+                        <p style="color: #777; text-align: center; padding: 20px 0;">No products selected yet.</p>
                     </div>
+                </div>
 
-                    <h2>Order Details</h2>
+                <!-- Professional Checkout Form -->
+                <div class="form-wrapper">
+                    <h2 class="section-title">Order Details</h2>
+                    <form action="https://api.web3forms.com/submit" method="POST" id="orderForm" novalidate>
+                        <input type="hidden" name="access_key" value="833b3069-64b6-4fbe-a2a5-d441c67a3314">
+                        <input type="hidden" id="selected-products-data" name="Selected Products">
 
-                    <input type="text" id="Full Name" name="Full Name" placeholder="Your Name" required>
-                    <input type="text" id="Company Name" name="Company Name" placeholder="Your Company Name" required>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="FullName">Full Name *</label>
+                                <input type="text" id="FullName" name="FullName" placeholder="e.g. John Doe">
+                                <small class="error-msg">Please enter your full name.</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="CompanyName">Company Name *</label>
+                                <input type="text" id="CompanyName" name="CompanyName" placeholder="e.g. Acme Corp">
+                                <small class="error-msg">Please enter your company name.</small>
+                            </div>
 
-                    <div class="customer-type">
-                        <select id="Customer Type" name="Customer Type" required>
-                            <option value="" selected disabled hidden style="color: #f7f7f7;">Customer Type</option>
-                            <option value="Old Customer">Old Customer</option>
-                            <option value="New Customer">New Customer</option>
-                        </select>
-                    </div>
+                            <div class="form-group">
+                                <label for="CustomerType">Customer Type *</label>
+                                <select id="CustomerType" name="CustomerType">
+                                    <option value="" selected disabled hidden>Select Type</option>
+                                    <option value="Old Customer">Existing Customer</option>
+                                    <option value="New Customer">New Customer</option>
+                                </select>
+                                <small class="error-msg">Please select a customer type.</small>
+                            </div>
 
-                    <input type="tel" id="Mobile" name="Mobile" placeholder="Your Phone" required>
-                    <input type="email" id="Email" name="Email" placeholder="Your Email" required>
-                    <input type="text" id="GST" name="GST" placeholder="Your GST Number" required>
-                    <textarea id="Address" name="Address" placeholder="Your Address"></textarea>
+                            <div class="form-group">
+                                <label for="Mobile">Mobile Number *</label>
+                                <input type="tel" id="Mobile" name="Mobile" placeholder="10-digit number">
+                                <small class="error-msg">Please enter a valid 10-digit mobile number.</small>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="Email">Email Address *</label>
+                                <input type="email" id="Email" name="Email" placeholder="john@example.com">
+                                <small class="error-msg">Please enter a valid email address.</small>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="GST">GSTIN Number *</label>
+                                <input type="text" id="GST" name="GST" placeholder="e.g. 29GGGGG1314R9Z6" style="text-transform: uppercase;">
+                                <small class="error-msg">Please enter a valid Indian GSTIN format.</small>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="Address">Shipping Address *</label>
+                                <textarea id="Address" name="Address" placeholder="Enter complete delivery address..."></textarea>
+                                <small class="error-msg">Please enter your shipping address.</small>
+                            </div>
 
-                    <div class="order-btn">
-                        <button class="order-button" type="reset">Reset</button>
-                        <button class="order-button" type="submit">Submit Order</button>
-                    </div>
-                </form>
-
+                            <div class="order-btn">
+                                <button class="order-button" type="button" id="resetBtn">Reset</button>
+                                <button class="order-button" type="submit">Submit Order <i class="fas fa-paper-plane" style="margin-left: 5px;"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- --------------------------------------------------------footer section-------------------------------------------------------------------- -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-logo">
@@ -255,37 +631,37 @@
 
             <div class="footer-social">
                 <a href="https://www.instagram.com/mv_enterprises1/"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/people/MV-Enterprises/61574774765125/"><i
-                        class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/people/MV-Enterprises/61574774765125/"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-linkedin-in"></i></a>
                 <a href="#"><i class="fab fa-x-twitter"></i></a>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p>© 2025 MV Enterprises.
-                | Designed & Developed By <a href="https://shinewell.in/">Shinewell</a>
-            </p>
+            <p>© 2025 MV Enterprises. | Designed & Developed By <a href="https://shinewell.in/">Shinewell</a></p>
         </div>
     </footer>
+
     <div class="scrolltop">
         <button class="scrollbtn" id="scrolltop" title="Go to Top">
             <i class="fas fa-arrow-up"></i>
         </button>
     </div>
+
+    <!-- Script Architecture -->
     <script src="script.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const menuToggle = document.querySelector(".menu-toggle");
             const menu = document.querySelector(".header-menu");
 
-            menuToggle.addEventListener("click", function () {
-                menu.classList.toggle("active");
-                menuToggle.classList.toggle("active");
-            });
-        });
+            if (menuToggle && menu) {
+                menuToggle.addEventListener("click", function () {
+                    menu.classList.toggle("active");
+                    menuToggle.classList.toggle("active");
+                });
+            }
 
-        document.addEventListener("DOMContentLoaded", function () {
             const scrollToTopBtn = document.getElementById('scrolltop');
             window.addEventListener('scroll', function () {
                 if (window.scrollY > 200) {
@@ -303,251 +679,219 @@
             });
         });
 
-    </script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            if (window.location.hash) {
-                let target = document.querySelector(window.location.hash);
-                if (target) {
-                    setTimeout(() => {
-                        target.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }, 100); // Delay to ensure proper scrolling
+        function updateHeaderPosition() {
+            const topHeader = document.querySelector(".top-header");
+            const bottomHeader = document.querySelector('.bottom-header');
+            if (topHeader && bottomHeader) {
+                const topHeaderHeight = topHeader.offsetHeight;
+                if (window.scrollY > 40) {
+                    topHeader.style.transform = `translateY(-${topHeaderHeight}px)`;
+                    bottomHeader.style.top = '0';
+                } else {
+                    topHeader.style.transform = 'translateY(0)';
+                    bottomHeader.style.top = `${topHeaderHeight}px`;
                 }
             }
-        });
+        }
+        window.addEventListener("scroll", updateHeaderPosition);
+        window.addEventListener("load", updateHeaderPosition);
+        window.addEventListener("resize", updateHeaderPosition);
     </script>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const products = {
-            fan: [
-                { name: "Anchor Fan", image: "/img/brand/2.png" },
-                { name: "Crompton Fan", image: "/img/brand/5.png" }
-            ],
-            light: [
-                { name: "Anchor Light", image: "/img/brand/2.png" }
-            ],
-            pump: [
-                { name: "Crompton Pump", image: "/img/brand/5.png" }
-            ],
-            cpfitting: [
-                { name: "Somany CP Fitting", image: "/img/brand/1.png" },
-                { name: "BirlaNU CP Fitting", image: "/img/brand/4.png" }
-            ],
-            sanitaryware: [
-                { name: "Somany Sanitaryware", image: "/img/brand/1.png" }
-            ],
-            wire: [
-                { name: "Anchor Wire", image: "/img/brand/2.png" },
-                { name: "Fybros Wire", image: "/img/brand/3.png" }
-            ],
-            accessories: [
-                { name: "Anchor Accessories", image: "/img/brand/2.png" },
-                { name: "Fybros Accessories", image: "/img/brand/3.png" }
-            ],
-            pipe: [
-                { name: "BirlaNU Pipe", image: "/img/brand/4.png" }
-            ],
-            fitting: [
-                { name: "Somany CP Fitting", image: "/img/brand/1.png" },
-                { name: "BirlaNU CP Fitting", image: "/img/brand/4.png" }
-            ],
-            tank: [
-                { name: "BirlaNU Tank", image: "/img/brand/4.png" }
-            ],
-            circuit: [
-                { name: "Fybros Circuit Switch", image: "/img/brand/3.png" }
-            ],
-            homeappliance: [
-                { name: "Crompton Home Appliances", image: "/img/brand/5.png" }
-            ]
-        };
+    <!-- Product Logic & Form Validation Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const products = {
+                fan: [{ name: "Anchor Fan", image: "/img/brand/2.png" }, { name: "Crompton Fan", image: "/img/brand/5.png" }],
+                light: [{ name: "Anchor Light", image: "/img/brand/2.png" }],
+                pump: [{ name: "Crompton Pump", image: "/img/brand/5.png" }],
+                cpfitting: [{ name: "Somany CP Fitting", image: "/img/brand/1.png" }, { name: "BirlaNU CP Fitting", image: "/img/brand/4.png" }],
+                sanitaryware: [{ name: "Somany Sanitaryware", image: "/img/brand/1.png" }],
+                wire: [{ name: "Anchor Wire", image: "/img/brand/2.png" }, { name: "Fybros Wire", image: "/img/brand/3.png" }],
+                accessories: [{ name: "Anchor Accessories", image: "/img/brand/2.png" }, { name: "Fybros Accessories", image: "/img/brand/3.png" }],
+                pipe: [{ name: "BirlaNU Pipe", image: "/img/brand/4.png" }],
+                fitting: [{ name: "Somany CP Fitting", image: "/img/brand/1.png" }, { name: "BirlaNU CP Fitting", image: "/img/brand/4.png" }],
+                tank: [{ name: "BirlaNU Tank", image: "/img/brand/4.png" }],
+                circuit: [{ name: "Fybros Circuit Switch", image: "/img/brand/3.png" }],
+                homeappliance: [{ name: "Crompton Home Appliances", image: "/img/brand/5.png" }]
+            };
 
-        const categoryItems = document.querySelectorAll(".category-item");
-        const productContainer = document.getElementById("product-list");
-        const selectedProductsContainer = document.getElementById("selected-products");
+            const categoryItems = document.querySelectorAll(".category-item");
+            const productContainer = document.getElementById("product-list");
+            const selectedProductsContainer = document.getElementById("selected-products");
+            const cartError = document.getElementById("cart-error");
 
-        productContainer.innerHTML = "<p> <-- Select the product.</p>";
-        selectedProductsContainer.innerHTML = "<p>No data found.</p>";
-
-        categoryItems.forEach(item => {
-            item.addEventListener("click", () => {
-                const category = item.getAttribute("data-category");
-                displayProducts(category);
-            });
-        });
-
-        function displayProducts(category) {
-            productContainer.innerHTML = "";
-
-            if (!products[category] || products[category].length === 0) {
-                productContainer.innerHTML = "<p>No data found.</p>";
-                return;
-            }
-
-            products[category].forEach(product => {
-                const productCard = document.createElement("div");
-                productCard.classList.add("product-card");
-                productCard.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}">
-                    <p class="product-name">${product.name}</p>
-                    <button class="product-add">Add</button>
-                `;
-
-                productCard.querySelector(".product-add").addEventListener("click", () => {
-                    addToSelected(product);
+            categoryItems.forEach(item => {
+                item.addEventListener("click", () => {
+                    displayProducts(item.getAttribute("data-category"));
                 });
-
-                productContainer.appendChild(productCard);
             });
-        }
 
-        function addToSelected(product) {
-            if (selectedProductsContainer.innerHTML.includes("No data found")) {
-                selectedProductsContainer.innerHTML = "";
+            function displayProducts(category) {
+                productContainer.innerHTML = "";
+                if (!products[category] || products[category].length === 0) {
+                    productContainer.innerHTML = "<p style='color: #777; width: 100%; text-align: center; padding: 40px 0;'>No products found for this category.</p>";
+                    return;
+                }
+                products[category].forEach(product => {
+                    const productCard = document.createElement("div");
+                    productCard.classList.add("product-card");
+                    productCard.innerHTML = `
+                        <div>
+                            <img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/120x120?text=No+Image'">
+                            <p class="product-name">${product.name}</p>
+                        </div>
+                        <button class="product-add"><i class="fas fa-plus"></i> Add to Order</button>
+                    `;
+                    productCard.querySelector(".product-add").addEventListener("click", () => addToSelected(product));
+                    productContainer.appendChild(productCard);
+                });
             }
 
-            let existingProduct = selectedProductsContainer.querySelector(`div[data-name='${product.name}']`);
-            if (existingProduct) {
-                let qtyInput = existingProduct.querySelector(".product-qty-input");
-                qtyInput.value = parseInt(qtyInput.value) + 1;
-            } else {
-                const selectedCard = document.createElement("div");
-                selectedCard.classList.add("product-card");
-                selectedCard.setAttribute("data-name", product.name);
-                selectedCard.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}">
-                    <p class="product-name">${product.name}</p>
-                    <div class="product-qty-container dropdown-container">
-                        <input type="text" name="product_qty[]" class="product-qty product-qty-input" value="1">
-                        <div class="custom-dropdown">
-                            ${Array.from({ length: 100 }, (_, i) => `<div>${i + 1}</div>`).join('')}
-                        </div>
-                        <input type="hidden" name="product_name[]" value="${product.name}">
-                        <button type="button" class="product-remove">Remove</button>
-                    </div>
-                `;
+            function addToSelected(product) {
+                cartError.style.display = "none";
+                if (selectedProductsContainer.innerHTML.includes("No products selected")) {
+                    selectedProductsContainer.innerHTML = "";
+                }
 
-                selectedCard.querySelector(".product-remove").addEventListener("click", () => {
-                    selectedCard.remove();
-                    if (selectedProductsContainer.innerHTML.trim() === "") {
-                        selectedProductsContainer.innerHTML = "<p>No data found.</p>";
+                let existingProduct = selectedProductsContainer.querySelector(`div[data-name='${product.name}']`);
+                if (existingProduct) {
+                    let qtyInput = existingProduct.querySelector(".product-qty-input");
+                    qtyInput.value = parseInt(qtyInput.value) + 1;
+                } else {
+                    const selectedCard = document.createElement("div");
+                    selectedCard.classList.add("product-card");
+                    selectedCard.setAttribute("data-name", product.name);
+                    selectedCard.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/50x50?text=Img'">
+                            <p class="product-name" style="margin:0;">${product.name}</p>
+                        </div>
+                        <div class="product-qty-container">
+                            <span style="font-size: 13px; color: #777;">Qty:</span>
+                            <input type="text" name="product_qty[]" class="product-qty-input" value="1" readonly>
+                            <div class="custom-dropdown">
+                                ${Array.from({ length: 50 }, (_, i) => `<div>${i + 1}</div>`).join('')}
+                            </div>
+                            <input type="hidden" name="product_name[]" value="${product.name}">
+                            <button type="button" class="product-remove"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+
+                    selectedCard.querySelector(".product-remove").addEventListener("click", () => {
+                        selectedCard.remove();
+                        if (selectedProductsContainer.children.length === 0) {
+                            selectedProductsContainer.innerHTML = "<p style='color: #777; text-align: center; padding: 20px 0;'>No products selected yet.</p>";
+                        }
+                    });
+
+                    selectedProductsContainer.appendChild(selectedCard);
+                    initializeDropdown(selectedCard.querySelector(".product-qty-input"));
+                }
+            }
+
+            function initializeDropdown(input) {
+                let dropdown = input.nextElementSibling;
+                input.addEventListener("click", () => {
+                    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+                });
+                document.addEventListener("click", (e) => {
+                    if (e.target !== input && e.target !== dropdown) {
+                        dropdown.style.display = "none";
                     }
                 });
-
-                selectedProductsContainer.appendChild(selectedCard);
-                initializeDropdown(selectedCard.querySelector(".product-qty-input"));
-            }
-        }
-
-        function initializeDropdown(input) {
-            let dropdown = input.nextElementSibling;
-
-            input.addEventListener("focus", function () {
-                dropdown.style.display = "block";
-            });
-
-            input.addEventListener("blur", function () {
-                setTimeout(() => {
-                    dropdown.style.display = "none";
-                }, 200);
-            });
-
-            input.addEventListener("input", function () {
-                let filter = input.value.toLowerCase();
                 dropdown.querySelectorAll("div").forEach(option => {
-                    option.style.display = option.innerText.toLowerCase().includes(filter) ? "block" : "none";
+                    option.addEventListener("click", () => {
+                        input.value = option.innerText;
+                        dropdown.style.display = "none";
+                    });
                 });
-            });
-
-            dropdown.querySelectorAll("div").forEach(option => {
-                option.addEventListener("click", function () {
-                    input.value = option.innerText;
-                    dropdown.style.display = "none";
-                });
-            });
-        }
-
-        // Prepare order summary before submitting the form
-        document.getElementById("orderForm").addEventListener("submit", function (e) {
-            const selectedProducts = selectedProductsContainer.querySelectorAll(".product-card");
-            const hiddenInput = document.getElementById("selected-products-data");
-
-            const noProducts = selectedProducts.length === 0 || selectedProductsContainer.innerText.includes("No data found");
-
-            if (noProducts) {
-                hiddenInput.value = "No products selected.";
-                return;
             }
 
-            let orderDetails = `
-                <h3>Order Details</h3>
-                <table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-                    <thead>
-                        <tr>
-                            <th>S.No</th>
-                            <th>Product Name</th>
-                            <th>Quantity</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
+            // Form Validation Logic
+            const form = document.getElementById("orderForm");
+            
+            function setError(elementId, hasError) {
+                const el = document.getElementById(elementId);
+                const parent = el.closest('.form-group');
+                if (hasError) {
+                    el.classList.add("error");
+                    parent.classList.add("has-error");
+                } else {
+                    el.classList.remove("error");
+                    parent.classList.remove("has-error");
+                }
+            }
 
-            selectedProducts.forEach((card, index) => {
-                const name = card.querySelector("input[name='product_name[]']").value;
-                const quantity = card.querySelector("input[name='product_qty[]']").value;
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                let isValid = true;
 
-                orderDetails += `
-                    <tr>
-                        <td>${index + 1}</td>
-                        <td>${name}</td>
-                        <td>${quantity}</td>
-                    </tr>
-                `;
+                const name = document.getElementById("FullName").value.trim();
+                const company = document.getElementById("CompanyName").value.trim();
+                const customerType = document.getElementById("CustomerType").value;
+                const mobile = document.getElementById("Mobile").value.trim();
+                const email = document.getElementById("Email").value.trim();
+                const gst = document.getElementById("GST").value.trim();
+                const address = document.getElementById("Address").value.trim();
 
-                // Remove fields from form to prevent raw data from being submitted
-                const nameInput = card.querySelector("input[name='product_name[]']");
-                const qtyInput = card.querySelector("input[name='product_qty[]']");
-                if (nameInput) nameInput.remove();
-                if (qtyInput) qtyInput.remove();
+                const mobileRegex = /^[0-9]{10}$/;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/i;
+
+                if (!name) { setError("FullName", true); isValid = false; } else { setError("FullName", false); }
+                if (!company) { setError("CompanyName", true); isValid = false; } else { setError("CompanyName", false); }
+                if (!customerType) { setError("CustomerType", true); isValid = false; } else { setError("CustomerType", false); }
+                if (!mobileRegex.test(mobile)) { setError("Mobile", true); isValid = false; } else { setError("Mobile", false); }
+                if (!emailRegex.test(email)) { setError("Email", true); isValid = false; } else { setError("Email", false); }
+                if (!gstRegex.test(gst)) { setError("GST", true); isValid = false; } else { setError("GST", false); }
+                if (!address) { setError("Address", true); isValid = false; } else { setError("Address", false); }
+
+                // Cart Validation
+                const selectedProducts = selectedProductsContainer.querySelectorAll(".product-card");
+                if (selectedProducts.length === 0 || selectedProductsContainer.innerText.includes("No products")) {
+                    cartError.style.display = "block";
+                    isValid = false;
+                    document.getElementById('product').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    cartError.style.display = "none";
+                }
+
+                if (isValid) {
+                    let orderDetails = `
+                        <h3>Order Details</h3>
+                        <table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">
+                            <thead style="background-color: #f4f7f6;">
+                                <tr><th>S.No</th><th>Product Name</th><th>Quantity</th></tr>
+                            </thead>
+                            <tbody>
+                    `;
+
+                    selectedProducts.forEach((card, index) => {
+                        const prodName = card.querySelector("input[name='product_name[]']").value;
+                        const quantity = card.querySelector("input[name='product_qty[]']").value;
+                        orderDetails += `<tr><td>${index + 1}</td><td>${prodName}</td><td>${quantity}</td></tr>`;
+                        
+                        card.querySelector("input[name='product_name[]']").remove();
+                        card.querySelector("input[name='product_qty[]']").remove();
+                    });
+
+                    orderDetails += `</tbody></table>`;
+                    document.getElementById("selected-products-data").value = orderDetails.trim();
+                    form.submit(); 
+                }
             });
 
-            orderDetails += `
-                    </tbody>
-                </table>
-            `;
-
-            hiddenInput.value = orderDetails.trim();
+            // Reset Form Logic
+            document.getElementById("resetBtn").addEventListener("click", () => {
+                form.reset();
+                document.querySelectorAll(".form-group").forEach(group => group.classList.remove("has-error"));
+                document.querySelectorAll("input, select, textarea").forEach(el => el.classList.remove("error"));
+                selectedProductsContainer.innerHTML = "<p style='color: #777; text-align: center; padding: 20px 0;'>No products selected yet.</p>";
+                cartError.style.display = "none";
+            });
         });
-    });
-</script>
-<script>
-    function updateHeaderPosition() {
-        const topHeader = document.querySelector(".top-header");
-        const bottomHeader = document.querySelector('.bottom-header');
-        const topHeaderHeight = topHeader.offsetHeight;
-
-        if (window.scrollY > 40) {
-            topHeader.style.transform = `translateY(-${topHeaderHeight}px)`;
-            bottomHeader.style.top = '0';
-        } else {
-            topHeader.style.transform = 'translateY(0)';
-            bottomHeader.style.top = `${topHeaderHeight}px`;
-        }
-    }
-
-    // Run on scroll
-    window.addEventListener("scroll", updateHeaderPosition);
-
-    // Run once on page load
-    window.addEventListener("load", updateHeaderPosition);
-
-    // Also run when window resizes (for responsiveness)
-    window.addEventListener("resize", updateHeaderPosition);
-</script>
-
-
-
+    </script>
 </body>
 
 </html>
