@@ -1,0 +1,308 @@
+
+       /* --------------------------------------------------------about section-------------------------------------------------------------------- */
+        .about-us {
+            padding: 80px 5%;
+            background: linear-gradient(to right, #fff, #f9f9f9) !important;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        /* About Content */
+        .about-content {
+            flex: 1;
+            max-width: 50%;
+            padding-right: 40px;
+            text-align: justify;
+        }
+        
+        
+        .about-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #c00;
+            margin-top: 5px;
+        }
+        
+        /* Learn More Button */
+        .learn-more-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1rem;
+            color: #fff;
+            background: #c00;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s ease-in-out;
+        }
+        
+        .learn-more-btn:hover {
+            background: #900;
+        }
+        
+        /* About Image */
+        .about-image {
+            flex: 1;
+            max-width: 50%;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-content {
+                max-width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            .about-image {
+                max-width: 100%;
+            }
+        }
+        /*----------------------------------------------------- who we are------------------------------------------------------- */
+        
+        .who-we-are-section {
+            padding: 80px 0;
+            background: linear-gradient(to right, #ff4b2b, #ff4141) !important;
+        }
+        
+        .who-we-are-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+        
+        .who-we-are-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        /* Image Box */
+        .who-we-are-image {
+            flex: 1;
+            min-width: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .who-we-are-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .who-we-are-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Text Box */
+        .who-we-are-text {
+            flex: 1;
+            min-width: 400px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .who-we-are-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .who-we-are-title::after {
+            content: "";
+            width: 50px;
+            height: 3px;
+            background: var(--primary-red);
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+        }
+        
+        .who-we-are-text p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .who-we-are-brand {
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+        
+        .who-we-are-highlight {
+            font-weight: 700;
+            color: var(--dark-red);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .who-we-are-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .who-we-are-image,
+            .who-we-are-text {
+                min-width: 100%;
+            }
+        }
+        
+        
+
+        /* ---------------------------------------------------------------Mission & Vision---------------------------------------- */
+        
+        .mission-vision {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .mission-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .box {
+            width: 100% !important;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .box img {
+            width: 100%;
+            border-radius: 10px;
+            max-width: 600px;
+            height: 100%;
+        }
+
+        .vision {
+            flex-wrap: wrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row-reverse;
+            gap: 40px;
+        }
+
+        .mission-content {
+            width: 100%;
+            max-width: 600px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            flex-direction: column;
+            gap: 10px !important;
+        }
+
+        .mission-content h3 {
+            width: 100%;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            gap: 20px;
+            font-size: 25px;
+            text-align: start;
+        }
+
+        .mission-content h3 i {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: .3s ease-in-out;
+        }
+
+        .box:hover i {
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .box i {
+            font-size: 25px;
+            color: var(--gold);
+        }
+
+        .mission-content p {
+            text-align: justify;
+        }
+
+        .mission-points {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mission-points li {
+            cursor: text !important;
+            padding: 5px 10px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            color: var(--dark-gray) !important;
+            text-align: start;
+            font-weight: bold;
+        }
+
+
+
+        
+    

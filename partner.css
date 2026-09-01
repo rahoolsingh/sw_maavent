@@ -1,0 +1,480 @@
+/* ---------------------------------------------------------partner brand logo------------------------------------------------------------ */
+.partner-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.partner-container h2 {
+    font-size: 2rem;
+    color: #d10000;
+    margin-bottom: 20px;
+}
+
+/* Hero Banner */
+.hero-banner {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-color: var(--dark-red) !important;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+}
+
+/* Partner Brands */
+.brand-logos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-logos a img {
+    width: 100%;
+    max-width: 140px;
+    height: 70px;
+    transition: transform 0.3s;
+}
+
+.brand-logos a img:hover {
+    transform: scale(1.1);
+}
+
+/* ----------------------------------------------------------------partner brand content section--------------------------------------------------------------- */
+.brand-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.brand-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    text-align: start;
+    transition: 0.3s ease-in-out;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    animation: Slide .5s ease-in-out;
+    animation-timeline: view();
+    animation-range: entry 0 cover 20%;
+}
+@keyframes Slide {
+    0%{
+        opacity: 0;
+        scale: .5;
+        box-shadow: 0 0px 30px var(--primary-red) !important;
+    }
+    50%{
+        opacity: .5;
+        scale: .8;
+        box-shadow: 0 0 30px 15px var(--transparent-gray) !important;
+    }
+    100%{
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+
+
+.brand-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.brand-card:hover .brand-title {
+    color: var(--primary-red);
+}
+.brand-card:hover .brand-icon img{
+    border: 2px solid var(--primary-red);
+    background-color: var(--primary-red);
+}
+.brand-card:hover .brand-icon p{
+    color: var(--primary-red);
+}
+.brand-card:hover .brand-download{
+    color: var(--primary-red);
+}
+.brand-card:hover .brand-description{
+    color: var(--dark-gray);
+}
+.brand-card strong, span{
+    color: var(--gold);
+    transition: .3s ease-in;
+    font-weight: 600;
+}
+.brand-card:hover strong{
+    color: var(--primary-red);
+}
+.brand-card:hover span{
+    color: var(--primary-red);
+}
+.brand-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    transition: .4s ease-in-out;
+}
+
+.brand-description {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 500 !important;
+    color: var(--transparent-gray);
+    position: relative;
+    z-index: 1;
+    transition: .4s ease-in-out;
+    text-align: justify;
+}
+.brand-productIcon{
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    min-height: 100px;
+}
+.brand-icon{
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.brand-icon img{
+    width: 70px !important;
+    height: 70px !important;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background-color: var(--gold);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .4s ease-in-out;
+    object-fit: contain;
+}
+.brand-icon p{
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--gold);
+    transition: .4s ease-in-out;
+
+}
+.brand-download{
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+    transition: .4s ease-in-out;
+
+}
+
+
+/*--------------------------------------------------------- Bathware Section-------------------------------------------------------------- */
+.bathware-section {
+    background: linear-gradient(135deg, #e97a76, #eb8363) !important;
+    padding: 50px 20px;
+    margin: 40px 0;
+}
+.bathware-section h2{
+    color: var(--white) !important;
+}
+
+.bathware-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.bathware-item {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: bathcard 6s linear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 40%;
+}
+@keyframes bathcard {
+    0%{
+        opacity: 0;
+        scale: .5;
+    }
+    100%{
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.bathware-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.bathware-item img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+/*------------------------------------------------------------ Electricals Section ---------------------------------------------------------------------*/
+.electricals-section {
+    background: linear-gradient(135deg, #80c1f0, #1169b1) !important;
+    padding: 50px 20px;
+    margin: 40px 0;
+}
+
+.electricals-section h2,
+.bathware-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--white) !important;
+}
+
+.electricals-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.electrical-item {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: bathcard 6s linear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 40%;
+}
+
+.electrical-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.electrical-item img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .bathware-container,
+    .electricals-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .bathware-container,
+    .electricals-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+
+/* ------------------------------------------------------------ Premium section --------------------------------------------------------------- */
+.categories {
+    padding: 60px 10%;
+    background: var(--transparent-red) !important;
+    text-align: center;
+}
+
+.categories .section-subtitle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--white) !important;
+}
+.categories .empty-line{
+    border: 2px solid var(--white) !important;
+}
+
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card .category-image img {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.05);
+}
+
+.category-card .category-content {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-content {
+    transform: translateY(-5px);
+}
+
+.category-card:hover {
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+.category-image {
+    flex: 1;
+}
+
+.category-image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.category-content {
+    flex: 1;
+}
+
+.category-content h3 {
+    font-size: 1.8rem;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.category-content p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.category-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.category-content ul li {
+    font-size: 1rem;
+    color: #444;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.category-content ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary-red);
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 15px;
+    background: var(--primary-red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #a51c1c;
+}
+
+
+@media (max-width: 768px) {
+    .category-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .reverse {
+        flex-direction: column;
+    }
+}
+/* ------------------------------------------------------------------catalogs section---------------------------------------------- */
+.catalogs{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    min-height: 150px;
+}
+.catalogs h2{
+    font-size: 2rem;
+    color: var(--primary-red);
+    margin-bottom: 20px;
+}
+.catalog-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.catalog-buttons a{
+    text-decoration: none;
+    color: white;
+    background-color: var(--primary-red);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: .3s ease-in-out;
+}
+.catalog-buttons a:hover{
+    background-color: var(--dark-red);
+    color: var(--white);
+}

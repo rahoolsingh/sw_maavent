@@ -1,0 +1,48 @@
+.policy-section {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background: var(--white);
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.policy-section h1 {
+    color: var(--primary-red);
+    font-size: 30px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.policy-section h2 {
+    font-size: 22px;
+    color: var(--dark-gray);
+    margin-top: 20px;
+}
+
+.policy-section p,
+.policy-section li {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--transparent-gray) !important;
+    text-align: start !important;
+    width: 100%;
+}
+
+.policy-section ul {
+    margin-left: 20px;
+}
+
+.policy-section a {
+    color: var(--primary-red);
+    text-decoration: none;
+}
+
+.policy-section a:hover {
+    text-decoration: underline;
+}
+
+span{
+    font-weight: bold;
+    color: var(--primary-red);
+}
