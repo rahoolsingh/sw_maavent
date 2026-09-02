@@ -536,14 +536,7 @@
             </div>
         </nav>
     </header>
-    <div class="breadcrumb">
-        <h1>Shivaaksha</h1>
-        <p>A Premium Venture of Maa Vindhyavasini Enterprises — Curated Partners in Bathware, Surfaces & Automation</p>
-        <ul>
-            <li><a href="index.html" class="bread-home">Home</a></li>
-            <li><a href="shivaaksha.html">/ Shivaaksha</a></li>
-        </ul>
-    </div>
+    
 
     <!-- Venture Hero -->
     <section class="shiva-hero">
@@ -880,22 +873,7 @@
     window.addEventListener("resize", updateHeaderPosition);
 </script>
 
-<script>
-    function preventNavOverlap() {
-        const header = document.querySelector('header');
-        const breadcrumb = document.querySelector('.breadcrumb');
-        
-        if (header && breadcrumb) {
-            const headerHeight = header.offsetHeight;
-            // Pushes the breadcrumb down by the exact height of the header
-            breadcrumb.style.marginTop = `${headerHeight}px`; 
-        }
-    }
 
-    // Run on load and whenever the window resizes
-    window.addEventListener("load", preventNavOverlap);
-    window.addEventListener("resize", preventNavOverlap);
-</script>
 
 </body>
 
