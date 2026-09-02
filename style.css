@@ -603,7 +603,7 @@
         }
 
         .span-tagline {
-            animation: letterFly 4s !important;
+            animation: none !important;
         }
 
         @keyframes letterFly {
