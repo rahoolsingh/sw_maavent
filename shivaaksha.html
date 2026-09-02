@@ -107,33 +107,7 @@
             letter-spacing: 1px;
             text-transform: uppercase;
         }
-        .venture-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 18px;
-        }
-        .venture-stat {
-            background: #fff;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-            border: 1px solid #f0f0f0;
-        }
-        .venture-stat strong {
-            display: block;
-            font-size: 22px;
-            color: var(--primary-red);
-            line-height: 1;
-        }
-        .venture-stat span {
-            font-size: 11px;
-            color: #777;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 600;
-        }
+
 
         /* Brand Section under Shivaaksha */
         .shiva-brands {
@@ -297,33 +271,6 @@
         }
         .shiva-link i { font-size: 12px; }
 
-        .shiva-cta {
-            max-width: 900px;
-            margin: 40px auto 0;
-            background: linear-gradient(135deg, #b31217, #e52d27);
-            color: #fff;
-            border-radius: 16px;
-            padding: 30px 24px;
-            text-align: center;
-            box-shadow: 0 10px 24px rgba(213,0,0,0.25);
-        }
-        .shiva-cta h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
-        .shiva-cta p { color: rgba(255,255,255,0.9); font-size: 14px; margin-bottom: 16px; }
-        .shiva-cta a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #fff;
-            color: var(--primary-red);
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-        .shiva-cta a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
-
         @media(max-width: 900px){
             .shiva-hero-container{ grid-template-columns: 1fr; }
             .shiva-hero-image{ order: -1; }
@@ -332,7 +279,6 @@
         @media(max-width: 600px){
             .shiva-grid{ grid-template-columns: 1fr; }
             .shiva-links{ grid-template-columns: 1fr; }
-            .venture-stats{ grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -451,18 +397,12 @@
                     resilient piping by <strong>MALHOTRA</strong> & <strong>WATERTEC</strong>, and high-performance pumps by <strong>CG</strong>,
                     Shivaaksha delivers end-to-end solutions for retailers, architects and large projects across Patna & Bihar.
                 </p>
-                <div class="venture-stats">
-                    <div class="venture-stat"><strong>5+</strong><span>Partner Brands</span></div>
-                    <div class="venture-stat"><strong>13+</strong><span>Years Legacy</span></div>
-                    <div class="venture-stat"><strong>Pan-Bihar</strong><span>Distribution</span></div>
-                </div>
             </div>
             <div class="shiva-hero-image">
                 <img src="ref/Shivaaksha.jpg" alt="Shivaaksha Venture Logo" onerror="this.src='img/brand/shivaaksha/shivaaksha.jpg'">
                 <div class="img-caption">Shivaaksha — Venture Identity • Canva Render</div>
                 <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
                     <a href="#brands" class="shiva-link primary" style="padding:8px 16px;"><i class="fas fa-th-large"></i> Explore Partners</a>
-                    <a href="place-order.html" class="shiva-link secondary" style="padding:8px 16px;"><i class="fas fa-shopping-cart"></i> Place Order</a>
                 </div>
             </div>
         </div>
@@ -618,13 +558,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="shiva-cta">
-            <h3>Need Brochures or Price Lists for Shivaaksha Partners?</h3>
-            <p>All PDFs are hosted locally under <code>ref/</code> — instantly accessible, no external dependencies. Click any card above or contact us for bulk pricing.</p>
-            <a href="place-order.html"><i class="fas fa-paper-plane"></i> Request Bulk Quote</a>
-            <a href="contact.html" style="background: transparent; color:#fff; border:1.5px solid #fff; margin-left:10px;">Contact Sales</a>
         </div>
     </section>
 
