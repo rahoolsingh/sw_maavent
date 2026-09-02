@@ -14,19 +14,14 @@
     <link rel="stylesheet" href="about.css">
     <style>
         /* Shivaaksha Venture - Clean Premium Hero */
-        .shiva-hero {
+        section.shiva-hero {
             padding: 60px 20px;
+            background: #fff !important;
             position: relative;
             overflow: hidden;
         }
         .shiva-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 15%, rgba(255,179,0,0.05) 0%, transparent 45%),
-                radial-gradient(circle at 90% 85%, rgba(213,0,0,0.04) 0%, transparent 45%);
-            pointer-events: none;
+            display: none;
         }
         .shiva-hero-container {
             max-width: 1150px;
@@ -106,24 +101,26 @@
         }
         .shiva-badge i { color: var(--gold); }
         .shiva-hero-image {
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-            border: 1px solid #f0f0f0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            margin: 0;
+            box-shadow: none;
             text-align: center;
             position: relative;
         }
         .shiva-hero-image img {
             width: 100%;
-            max-width: 380px;
+            max-width: 420px;
             height: auto;
             object-fit: contain;
             object-position: center;
             padding: 0;
             margin: 0 auto;
-            border-radius: 12px;
             display: block;
-            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.08));
+            border-radius: 0;
+            filter: none;
         }
         .shiva-hero-image .img-caption {
             margin-top: 12px;
@@ -507,9 +504,8 @@
     <section class="shiva-hero">
         <div class="shiva-hero-container">
             <div class="shiva-hero-text">
-                <div class="shiva-badge"><i class="fas fa-crown"></i> Venture of Maa Vindhyavasini Enterprises</div>
-                <h2>Shivaaksha <span>Premium Surfaces & Water Solutions</span></h2>
-                <div class="hero-tagline"><i class="fas fa-award"></i> Built on Trust, Powered by Experience — Since 2012</div>
+                <div class="shiva-badge"> Venture of Maa Vindhyavasini Enterprises</div>
+                <img src="img/brand/shivaaksha/shivaaksha.jpg" alt="Shivaaksha" style="max-width: 340px; width: 100%; height: auto; object-fit: contain; display: block; margin: 6px 0 10px; padding: 0;">
                 <p>
                     <strong>Shivaaksha</strong> is the flagship venture of <strong>Maa Vindhyavasini Enterprises</strong> — a curated house of world-class surface, bathware and water-management partners for Bihar.
                 </p>
@@ -523,12 +519,14 @@
                     <span class="brand-pill"><i class="fas fa-tools" style="font-size:10px; margin-right:4px;"></i> Malhotra Pipes</span>
                     <span class="brand-pill gold"><i class="fas fa-cogs" style="font-size:10px; margin-right:4px;"></i> CG Power</span>
                 </div>
+                <div style="margin-top:20px;">
+                    <a href="#brands" class="shiva-link primary" style="padding:12px 24px; font-size:14px; border-radius:10px;"><i class="fas fa-arrow-down"></i> Explore Partners</a>
+                </div>
             </div>
-            <div class="shiva-hero-image">
-                <img src="img/brand/shivaaksha/shivaaksha.jpg" alt="Shivaaksha Venture Logo">
-                <div class="img-caption">Shivaaksha — Venture Identity • Canva Render</div>
-                <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-                    <a href="#brands" class="shiva-link primary" style="padding:8px 16px;"><i class="fas fa-th-large"></i> Explore Partners</a>
+            <div class="shiva-hero-image" style="display:flex; align-items:center; justify-content:center; background:transparent; border:none; box-shadow:none; padding:0;">
+                <div style="text-align:center; color:#888; font-size:13px; padding: 40px 20px; border: 1px dashed #e0e0e0; border-radius:12px; background:#fafafa; width:100%;">
+                    <i class="fas fa-images" style="font-size:28px; color:#ccc; margin-bottom:10px; display:block;"></i>
+                    Showcase Image / Video<br><span style="font-size:11px; color:#aaa;">Add venture banner here</span>
                 </div>
             </div>
         </div>
