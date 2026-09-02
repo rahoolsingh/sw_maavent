@@ -12,6 +12,329 @@
     <link rel="icon" href="img/logo/logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="about.css">
+    <style>
+        /* Shivaaksha Venture - Professional Brand Showcase */
+        .shiva-hero {
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .shiva-hero::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(213,0,0,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .shiva-hero-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .shiva-hero-text h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--primary-red);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .shiva-hero-text h2 span {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 4px;
+        }
+        .shiva-hero-text .hero-tagline {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin: 14px 0;
+            padding-left: 14px;
+            border-left: 4px solid var(--primary-red);
+        }
+        .shiva-hero-text p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+        .shiva-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+            color: #1A1A1A;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(255,179,0,0.35);
+        }
+        .shiva-hero-image {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+        .shiva-hero-image img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .shiva-hero-image .img-caption {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .venture-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .venture-stat {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+        }
+        .venture-stat strong {
+            display: block;
+            font-size: 22px;
+            color: var(--primary-red);
+            line-height: 1;
+        }
+        .venture-stat span {
+            font-size: 11px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        /* Brand Section under Shivaaksha */
+        .shiva-brands {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+        .shiva-brands-header {
+            max-width: 1100px;
+            margin: 0 auto 36px;
+            text-align: center;
+        }
+        .shiva-brands-header h2 {
+            font-size: 32px;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+        .shiva-brands-header p {
+            color: #666;
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .shiva-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 26px;
+        }
+        .shiva-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .shiva-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--gold));
+        }
+        .shiva-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 36px rgba(0,0,0,0.1);
+        }
+        .shiva-card-top {
+            padding: 24px 22px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .shiva-logo {
+            width: 72px;
+            height: 72px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .shiva-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .shiva-card-title h3 {
+            font-size: 18px;
+            color: var(--dark-gray);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .shiva-card-title span {
+            font-size: 12px;
+            color: var(--primary-red);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .shiva-card-body {
+            padding: 16px 22px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .shiva-card-body p {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #555;
+            text-align: justify;
+            flex: 1;
+        }
+        .shiva-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 14px 0;
+        }
+        .shiva-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            background: #f8f9fa;
+            color: #666;
+            padding: 4px 8px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            letter-spacing: 0.3px;
+        }
+        .shiva-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .shiva-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1.5px solid transparent;
+            text-align: center;
+        }
+        .shiva-link.primary {
+            background: var(--primary-red);
+            color: #fff;
+            border-color: var(--primary-red);
+        }
+        .shiva-link.primary:hover {
+            background: var(--dark-red);
+            border-color: var(--dark-red);
+            transform: translateY(-1px);
+        }
+        .shiva-link.secondary {
+            background: #fff;
+            color: var(--dark-gray);
+            border-color: #e0e0e0;
+        }
+        .shiva-link.secondary:hover {
+            background: #f8f9fa;
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+        .shiva-link i { font-size: 12px; }
+
+        .shiva-cta {
+            max-width: 900px;
+            margin: 40px auto 0;
+            background: linear-gradient(135deg, #b31217, #e52d27);
+            color: #fff;
+            border-radius: 16px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(213,0,0,0.25);
+        }
+        .shiva-cta h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+        .shiva-cta p { color: rgba(255,255,255,0.9); font-size: 14px; margin-bottom: 16px; }
+        .shiva-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--primary-red);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .shiva-cta a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+
+        @media(max-width: 900px){
+            .shiva-hero-container{ grid-template-columns: 1fr; }
+            .shiva-hero-image{ order: -1; }
+            .shiva-hero-text h2{ font-size: 30px; }
+        }
+        @media(max-width: 600px){
+            .shiva-grid{ grid-template-columns: 1fr; }
+            .shiva-links{ grid-template-columns: 1fr; }
+            .venture-stats{ grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 
 <body>
@@ -58,7 +381,7 @@
             </ul>
 
 
-                                    <ul class="header-menu">
+            <ul class="header-menu">
                 <a href="index.html">
                     <li>Home</li>
                 </a>
@@ -103,75 +426,205 @@
     </header>
     <div class="breadcrumb">
         <h1>Shivaaksha</h1>
-        <p>Expanding horizons across bathware, electricals & infrastructure solutions in Bihar.</p>
+        <p>A Premium Venture of Maa Vindhyavasini Enterprises — Curated Partners in Bathware, Surfaces & Automation</p>
         <ul>
             <li><a href="index.html" class="bread-home">Home</a></li>
             <li><a href="shivaaksha.html">/ Shivaaksha</a></li>
         </ul>
     </div>
 
-    <section class="about-us">
-        <div class="about-container">
-            <div class="about-content">
-                <h2 class="about-title">Shivaaksha</h2>
-                <p class="about-desc">
-                    At <strong>Maa Vindhyavasini Enterprises</strong>, our ventures reflect our commitment to
-                    <strong>quality, accessibility and growth</strong>. Since 2012, we have evolved from a single
-                    distribution channel into a diversified network powering retail and infrastructure across Bihar.
+    <!-- Venture Hero -->
+    <section class="shiva-hero">
+        <div class="shiva-hero-container">
+            <div class="shiva-hero-text">
+                <div class="shiva-badge"><i class="fas fa-crown"></i> Venture of Maa Vindhyavasini Enterprises</div>
+                <h2>Shivaaksha <span>Premium Surfaces & Water Solutions</span></h2>
+                <div class="hero-tagline">Built on Trust, Powered by Experience — Since 2012</div>
+                <p>
+                    <strong>Shivaaksha</strong> is the flagship venture of <strong>Maa Vindhyavasini Enterprises</strong>,
+                    created to bring world-class surface, bathware and water-management partners under one trusted roof in Bihar.
+                    The brands showcased below are <strong>official partners under Shivaaksha</strong> — each selected for certified quality,
+                    design innovation and reliable supply.
                 </p>
-                <p class="about-desc">
-                    Our portfolio spans <strong>luxury bathware, smart electricals, pipes & water storage</strong>
-                    through trusted partnerships with <span>Somany, Anchor, Fybros, Birla NU and Crompton</span>.
-                    Each venture is built on <strong>timely delivery, certified products and strong dealer relationships</strong>.
+                <p>
+                    From quartz kitchen marvels by <strong>CARYSIL</strong> to smart washroom automation by <strong>EURONICS</strong>,
+                    resilient piping by <strong>MALHOTRA</strong> & <strong>WATERTEC</strong>, and high-performance pumps by <strong>CG</strong>,
+                    Shivaaksha delivers end-to-end solutions for retailers, architects and large projects across Patna & Bihar.
                 </p>
-                <p class="about-desc">
-                    We continue to expand into new territories and categories, enabling retailers to grow and
-                    supporting Bihar's infrastructure with <strong>world-class solutions</strong>.
-                </p>
+                <div class="venture-stats">
+                    <div class="venture-stat"><strong>5+</strong><span>Partner Brands</span></div>
+                    <div class="venture-stat"><strong>13+</strong><span>Years Legacy</span></div>
+                    <div class="venture-stat"><strong>Pan-Bihar</strong><span>Distribution</span></div>
+                </div>
             </div>
-            <div class="about-image">
-                <img src="img/slider/4.jpg" alt="Our Ventures">
+            <div class="shiva-hero-image">
+                <img src="ref/Shivaaksha.jpg" alt="Shivaaksha Venture Logo" onerror="this.src='img/brand/shivaaksha/shivaaksha.jpg'">
+                <div class="img-caption">Shivaaksha — Venture Identity • Canva Render</div>
+                <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                    <a href="#brands" class="shiva-link primary" style="padding:8px 16px;"><i class="fas fa-th-large"></i> Explore Partners</a>
+                    <a href="place-order.html" class="shiva-link secondary" style="padding:8px 16px;"><i class="fas fa-shopping-cart"></i> Place Order</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="why-choose-us section">
-        <h2 class="heading">Our Key Ventures</h2>
-        <span class="empty-line"></span>
-        <div class="why-choose-container">
-            <div class="highlights-grid">
-                <div class="highlight-card">
-                    <i class="fas fa-bath"></i>
-                    <div class="highlight-card-content">
-                        <h3>Luxury Bathware Distribution</h3>
-                        <p>CP fittings & sanitaryware via Somany - No.1 distributor in Eastern Region since 2020.</p>
+    <!-- Brand Partners -->
+    <section class="shiva-brands" id="brands">
+        <div class="shiva-brands-header">
+            <h2>Partners under Shivaaksha</h2>
+            <span class="empty-line" style="margin: 0 auto 16px;"></span>
+            <p>Each partner below is powered under the Shivaaksha venture. Access authentic brochures, price lists and catalogues directly — all sourced from <code>ref/</code> materials you provided.</p>
+        </div>
+
+        <div class="shiva-grid">
+            <!-- CARYSIL -->
+            <div class="shiva-card" id="carysil">
+                <div class="shiva-card-top">
+                    <div class="shiva-logo">
+                        <img src="https://vectorseek.com/wp-content/uploads/2023/09/Carysil-Logo-Vector.svg-.png" alt="CARYSIL Logo" onerror="this.src='https://cdn.brandfetch.io/idQJ9fK7xS/w/300/h/100/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX'">
+                    </div>
+                    <div class="shiva-card-title">
+                        <h3>CARYSIL</h3>
+                        <span>Quartz Sinks • Faucets • Granite</span>
                     </div>
                 </div>
-                <div class="highlight-card">
-                    <i class="fas fa-bolt"></i>
-                    <div class="highlight-card-content">
-                        <h3>Electrical Solutions</h3>
-                        <p>Wires, switches, lights & fans from Anchor, Fybros & Crompton for residential & industrial needs.</p>
+                <div class="shiva-card-body">
+                    <p>
+                        Asia's premier <strong>Quartz Kitchen Sink</strong> manufacturer (35+ years, 4th largest globally). Carysil brings German-engineered quartz, granite and designer faucets — stain-resistant, heat-resistant and built for luxury kitchens. Chosen by architects for premium homes across India.
+                    </p>
+                    <div class="shiva-tags">
+                        <span class="shiva-tag">Quartz Sinks</span>
+                        <span class="shiva-tag">Granite 2026</span>
+                        <span class="shiva-tag">Kitchen Faucets</span>
+                        <span class="shiva-tag">German Tech</span>
                     </div>
-                </div>
-                <div class="highlight-card">
-                    <i class="fas fa-water"></i>
-                    <div class="highlight-card-content">
-                        <h3>Pipes & Water Storage</h3>
-                        <p>Durable Birla NU pipes, fittings and tanks for modern construction.</p>
-                    </div>
-                </div>
-                <div class="highlight-card">
-                    <i class="fas fa-network-wired"></i>
-                    <div class="highlight-card-content">
-                        <h3>Retail Network Expansion</h3>
-                        <p>Pan-Bihar dealership network ensuring accessibility & reliable supply chain.</p>
+                    <div class="shiva-links">
+                        <a href="ref/CARYSIL.pdf" target="_blank" class="shiva-link primary"><i class="fas fa-book-open"></i> Catalogue</a>
+                        <a href="ref/CARYSIL-pricelist.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-tag"></i> Price List</a>
+                        <a href="ref/CARYSIL-Granite%202026.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-cubes"></i> Granite 2026</a>
+                        <a href="ref/CARYSIL-Kitchen_Faucets.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-faucet"></i> Faucets</a>
                     </div>
                 </div>
             </div>
-            <div class="why-choose-image">
-                <img src="img/slider/why-choose.png" alt=" ventures">
+
+            <!-- CG PUMPS -->
+            <div class="shiva-card" id="cg">
+                <div class="shiva-card-top">
+                    <div class="shiva-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Crompton_logo.svg" alt="CG / Crompton Logo" onerror="this.src='https://seeklogo.com/images/C/crompton-logo-7E0A7C3F0F-seeklogo.com.png'">
+                    </div>
+                    <div class="shiva-card-title">
+                        <h3>CG PUMPS</h3>
+                        <span>Crompton • Water Pumps & Motors</span>
+                    </div>
+                </div>
+                <div class="shiva-card-body">
+                    <p>
+                        <strong>CG Power (Crompton Greaves)</strong> — since 1937, India's trusted pump brand. Under Shivaaksha, CG delivers submersible, monoblock and pressure-boosting pumps for domestic, agricultural and borewell applications. Heavy-duty, energy-efficient and backed by Pan-India service.
+                    </p>
+                    <div class="shiva-tags">
+                        <span class="shiva-tag">Borewell</span>
+                        <span class="shiva-tag">Submersible</span>
+                        <span class="shiva-tag">Monoblock</span>
+                        <span class="shiva-tag">Pressure Pumps</span>
+                    </div>
+                    <div class="shiva-links">
+                        <a href="ref/CG%20Pumps.pdf" target="_blank" class="shiva-link primary"><i class="fas fa-file-pdf"></i> Brochure</a>
+                        <a href="ref/CG%20Pumps.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-list"></i> Range List</a>
+                    </div>
+                </div>
             </div>
+
+            <!-- EURONICS -->
+            <div class="shiva-card" id="euronics">
+                <div class="shiva-card-top">
+                    <div class="shiva-logo" style="background:#0b1a3a;">
+                        <img src="https://cdn.brandfetch.io/idSDhCah24/theme/light/logo.svg?c=1bxid64Mup7aczewSAYMX" alt="EURONICS Logo" style="filter: brightness(0) invert(1);">
+                    </div>
+                    <div class="shiva-card-title">
+                        <h3>EURONICS</h3>
+                        <span>Washroom Automation & Entrance</span>
+                    </div>
+                </div>
+                <div class="shiva-card-body">
+                    <p>
+                        India's No.1 <strong>Washroom Automation</strong> brand — sensor taps, hand dryers, soap dispensers, urinal sensors & industrial air curtains. Made in Gurgaon, BIS/ISI certified, 5L+ happy customers. Touch-free hygiene for malls, airports, hospitals and offices.
+                    </p>
+                    <div class="shiva-tags">
+                        <span class="shiva-tag">Sensor Taps</span>
+                        <span class="shiva-tag">Hand Dryers</span>
+                        <span class="shiva-tag">Air Curtains</span>
+                        <span class="shiva-tag">IOT Enabled</span>
+                    </div>
+                    <div class="shiva-links">
+                        <a href="ref/EURONICS-Washroom-Automation.pdf" target="_blank" class="shiva-link primary"><i class="fas fa-restroom"></i> Washroom</a>
+                        <a href="ref/EURONICS-Entrance%20Management.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-door-open"></i> Entrance Mgmt</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MALHOTRA -->
+            <div class="shiva-card" id="malhotra">
+                <div class="shiva-card-top">
+                    <div class="shiva-logo">
+                        <img src="ref/MALHOTRA.jpeg" alt="MALHOTRA Pipes Logo" onerror="this.src='img/brand/shivaaksha/malhotra.jpg'">
+                    </div>
+                    <div class="shiva-card-title">
+                        <h3>MALHOTRA</h3>
+                        <span>PVC Pipes • Casing • Conduit</span>
+                    </div>
+                </div>
+                <div class="shiva-card-body">
+                    <p>
+                        Patna's legacy brand since <strong>1986</strong> — <strong>Malhotra Poly Plast</strong>, ISO 9001:2015 & BIS certified. Manufactures PVC rigid conduit, uPVC plumbing, casing & ribbed screen pipes for domestic, agricultural and borewell use. HMS Heavy grade, corrosion-resistant, 25-100 Cr turnover.
+                    </p>
+                    <div class="shiva-tags">
+                        <span class="shiva-tag">uPVC Plumbing</span>
+                        <span class="shiva-tag">Casing Pipes</span>
+                        <span class="shiva-tag">Conduit</span>
+                        <span class="shiva-tag">BIS Certified</span>
+                    </div>
+                    <div class="shiva-links">
+                        <a href="ref/MALHOTRA.pdf" target="_blank" class="shiva-link primary"><i class="fas fa-file-pdf"></i> Brochure</a>
+                        <a href="ref/MALHOTRA-Price%20List.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-tags"></i> Price List</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WATERTEC -->
+            <div class="shiva-card" id="watertec">
+                <div class="shiva-card-top">
+                    <div class="shiva-logo">
+                        <img src="https://cdn.brandfetch.io/idpIsPQfNi/theme/dark/logo.svg?c=1bxid64Mup7aczewSAYMX" alt="WATERTEC Logo">
+                    </div>
+                    <div class="shiva-card-title">
+                        <h3>WATERTEC</h3>
+                        <span>Bathware • Pipes & Fittings</span>
+                    </div>
+                </div>
+                <div class="shiva-card-body">
+                    <p>
+                        Warburg Pincus-owned <strong>WATERTEC</strong> (est. 1997, Coimbatore) — 28+ years, 3 factories, 40Mn units/year. Polymer bathware, CP fittings, chrome fittings, sanitaryware & leak-proof pipes. Industry 4.0, ISO 9001:2015, lifetime service warranty. The 'Tec' is smart technology.
+                    </p>
+                    <div class="shiva-tags">
+                        <span class="shiva-tag">Polymer Bathware</span>
+                        <span class="shiva-tag">CP Fittings</span>
+                        <span class="shiva-tag">Pipes</span>
+                        <span class="shiva-tag">Lifetime Warranty</span>
+                    </div>
+                    <div class="shiva-links">
+                        <a href="ref/WATERTEC.pdf" target="_blank" class="shiva-link primary"><i class="fas fa-file-pdf"></i> Catalogue</a>
+                        <a href="ref/WATERTEC.pdf" target="_blank" class="shiva-link secondary"><i class="fas fa-ruler-combined"></i> Tech Specs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="shiva-cta">
+            <h3>Need Brochures or Price Lists for Shivaaksha Partners?</h3>
+            <p>All PDFs are hosted locally under <code>ref/</code> — instantly accessible, no external dependencies. Click any card above or contact us for bulk pricing.</p>
+            <a href="place-order.html"><i class="fas fa-paper-plane"></i> Request Bulk Quote</a>
+            <a href="contact.html" style="background: transparent; color:#fff; border:1.5px solid #fff; margin-left:10px;">Contact Sales</a>
         </div>
     </section>
 
