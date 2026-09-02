@@ -190,7 +190,7 @@
         }
 
         /* Premium highlight for Our Ventures - premium addition */
-        .header-menu a[href="our-ventures.html"] li {
+        .header-menu a[href="shivaaksha.html"] li, .header-menu a[href="our-ventures.html"] li {
             background: linear-gradient(135deg, #FFB300, #FF8F00);
             color: #1A1A1A !important;
             padding: 7px 14px !important;
@@ -208,7 +208,7 @@
             animation: premium-glow 3s ease-in-out infinite;
         }
 
-        .header-menu a[href="our-ventures.html"]:hover li {
+        .header-menu a[href="shivaaksha.html"]:hover li, .header-menu a[href="our-ventures.html"]:hover li {
             transform: translateY(-1px);
             box-shadow: 0 4px 16px rgba(255,179,0,0.6);
             background: linear-gradient(135deg, #FFC107, #FF9800);
@@ -388,7 +388,7 @@
                 padding: 10px 10px !important;
                 font-size: 13.5px;
             }
-            .header-menu a[href="our-ventures.html"] li {
+            .header-menu a[href="shivaaksha.html"] li, .header-menu a[href="our-ventures.html"] li {
                 padding: 7px 10px !important;
                 font-size: 12.5px;
             }
@@ -456,7 +456,7 @@
             }
 
             /* Premium Our Ventures in hamburger - tablet/mobile */
-            .header-menu a[href="our-ventures.html"] li {
+            .header-menu a[href="shivaaksha.html"] li, .header-menu a[href="our-ventures.html"] li {
                 background: var(--gold) !important;
                 color: var(--dark-gray) !important;
                 border-radius: 20px;
@@ -469,7 +469,7 @@
                 box-shadow: 0 3px 12px rgba(0,0,0,0.25);
                 border: 1.5px solid #FFB300;
             }
-            .header-menu a[href="our-ventures.html"] li:hover {
+            .header-menu a[href="shivaaksha.html"]:hover li, .header-menu a[href="our-ventures.html"]:hover li {
                 background: #FFC107 !important;
                 transform: none;
             }
