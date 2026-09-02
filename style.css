@@ -2260,6 +2260,7 @@
             .home {
                 height: auto;
                 aspect-ratio: 1 / 1;
+                margin-top: 52px;
             }
 
             .slide a .cover-wide {
