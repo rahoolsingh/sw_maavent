@@ -155,32 +155,40 @@
 
         .bottom-header {
             min-height: 10vh;
-            /* backdrop-filter: blur(15px); */
-            background-color: var(--light-gray);
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px;
-            box-shadow: 0 0 10px var(--gold);
+            padding: 10px 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
             position: fixed;
             top: 50px;
-            /* height of top header */
             left: 0;
             width: 100%;
             z-index: 999;
-            background-color: #fff;
-            transition: top 0.3s ease-in-out;
+            transition: all 0.3s ease-in-out;
+            gap: 16px;
 
             li {
                 color: var(--dark-gray);
                 font-weight: 500;
                 cursor: pointer;
-                transition: .3s ease-in-out;
+                transition: all 0.25s ease;
+                position: relative;
+                border-radius: 6px;
 
                 &:hover {
                     color: var(--primary-red);
+                    background: rgba(213,0,0,0.06);
                 }
             }
+        }
+        .bottom-header.scrolled {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.99);
         }
 
         /* Header menu - 7 items optimized */
