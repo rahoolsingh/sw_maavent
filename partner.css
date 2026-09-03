@@ -35,29 +35,48 @@
 /* Partner Brands */
 .brand-logos {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 16px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 6px;
+    overflow: hidden;
+    width: 100%;
+    padding: 6px 0;
 }
 
-.brand-logos a {
+.brand-logos-track {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 32px;
+    padding-right: 32px;
+    flex-shrink: 0;
+    animation: brandLogosScroll 28s linear infinite;
+}
+
+.brand-logos:hover .brand-logos-track {
+    animation-play-state: paused;
+}
+
+.brand-logos-track a {
     flex-shrink: 0;
 }
 
 .brand-logos a img {
+    height: 60px;
     width: auto;
-    max-width: 150px;
-    max-height: 70px;
-    height: auto;
     object-fit: contain;
     transition: transform 0.3s;
 }
 
 .brand-logos a img:hover {
     transform: scale(1.1);
+}
+
+@keyframes brandLogosScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
 }
 
 /* ----------------------------------------------------------------partner brand content section--------------------------------------------------------------- */
