@@ -632,6 +632,25 @@
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
         }
 
+        .slide-brands {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin: 14px 0 4px;
+        }
+
+        .slide-brands img {
+            width: auto;
+            height: 36px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px;
+            object-fit: contain;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+
         .slide-button {
             width: 100%;
             display: flex;
