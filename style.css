@@ -656,27 +656,51 @@
             object-fit: cover;
         }
 
-        .slide a {
-            display: block;
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-
-        .slide a img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .slide a .cover-img {
+        .slide .cover-img {
             position: absolute;
             top: 0;
             left: 0;
         }
 
-        .slide a .cover-square {
+        .slide .cover-square {
             display: none;
+        }
+
+        /* Venture slide (first slide) with logo, brands & buttons */
+        .venture-slide {
+            /* scrim so logos/buttons stay readable over the cover image */
+            background: rgba(0, 0, 0, 0.45) !important;
+            gap: 16px;
+        }
+
+        .venture-slide-logo {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 22px;
+            object-fit: contain;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .venture-slide-brands {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin: 2px 0;
+        }
+
+        .venture-slide-brands img {
+            width: auto;
+            height: 34px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px 12px;
+            object-fit: contain;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
         }
 
         /* Navigation Buttons */
@@ -2263,11 +2287,11 @@
                 margin-top: 52px;
             }
 
-            .slide a .cover-wide {
+            .slide .cover-wide {
                 display: none;
             }
 
-            .slide a .cover-square {
+            .slide .cover-square {
                 display: block;
             }
 
@@ -2309,11 +2333,40 @@
                 padding: 5px 10px;
                 font-size: 14px;
             }
+
+            .venture-slide {
+                padding: 16px;
+                gap: 10px;
+            }
+            .venture-slide-logo {
+                max-width: 180px;
+                padding: 8px 16px;
+            }
+            .venture-slide-brands {
+                gap: 10px;
+            }
+            .venture-slide-brands img {
+                height: 24px;
+                padding: 4px 8px;
+            }
         }
 
         @media screen and (max-width: 420px) {
             .slide-content {
-                max-width: 300px;
+                max-width: 290px;
+            }
+
+            .venture-slide {
+                padding: 12px;
+                gap: 8px;
+            }
+            .venture-slide-logo {
+                max-width: 150px;
+                padding: 6px 12px;
+            }
+            .venture-slide-brands img {
+                height: 20px;
+                padding: 4px 6px;
             }
 
             .slide-tagline {
