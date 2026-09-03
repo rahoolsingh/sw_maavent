@@ -712,11 +712,6 @@
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
         }
 
-        .venture-slide-brands img + img {
-            border-left: 2px solid var(--gold, #FFB300);
-            border-radius: 8px 2px 2px 8px;
-        }
-
         /* Navigation Buttons */
         .prev,
         .next {
