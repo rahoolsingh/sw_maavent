@@ -1182,6 +1182,15 @@
             to {
                 transform: translateX(-100%);
             }
+                }
+
+        /* Inline Shivaaksha venture logo used in About text (replaces the word "Shivaaksha") */
+        .shiva-inline-logo {
+            height: 1.6em;
+            display: inline-block;
+            vertical-align: -0.15em;
+            margin: 0 3px;
+            border-radius: 4px;
         }
 
         /* --------------------------------------------------------award section------------------------------------------------------------ */
