@@ -621,6 +621,17 @@
             font-size: 20px;
         }
 
+        .slide-mv-logo {
+            max-width: 260px;
+            width: 100%;
+            height: auto;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 22px;
+            object-fit: contain;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
         .slide-button {
             width: 100%;
             display: flex;
@@ -1186,11 +1197,13 @@
 
         /* Inline Shivaaksha venture logo used in About text (replaces the word "Shivaaksha") */
         .shiva-inline-logo {
-            height: 1.6em;
+            height: 2.6em;
             display: inline-block;
             vertical-align: -0.15em;
             margin: 0 3px;
             border-radius: 4px;
+            background-color: rgb(255, 252, 217);
+            padding: 2px 6px;
         }
 
         /* --------------------------------------------------------award section------------------------------------------------------------ */
