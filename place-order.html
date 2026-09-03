@@ -577,8 +577,14 @@
 
                             <div class="form-group">
                                 <label for="Mobile">Mobile Number *</label>
-                                <input type="tel" id="Mobile" name="Mobile" placeholder="10-digit number">
+                                <input type="tel" id="Mobile" name="Mobile" placeholder="10-digit number" inputmode="numeric" autocomplete="tel-national">
                                 <small class="error-msg">Please enter a valid 10-digit mobile number.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Aadhaar">Aadhaar Number <span style="font-weight:400;font-size:12px;opacity:.7">(optional)</span></label>
+                                <input type="text" id="Aadhaar" name="Aadhaar" placeholder="XXXX XXXX XXXX" maxlength="14" inputmode="numeric">
+                                <small class="error-msg">Please enter a valid Aadhaar number.</small>
                             </div>
                             
                             <div class="form-group full-width">
@@ -810,7 +816,7 @@
 
             // Form Validation Logic
             const form = document.getElementById("orderForm");
-            
+
             function setError(elementId, hasError) {
                 const el = document.getElementById(elementId);
                 const parent = el.closest('.form-group');
@@ -823,6 +829,60 @@
                 }
             }
 
+            // ---- Field normalization / validation helpers ----
+            // Auto-fix Indian mobile: remove +91/0 prefix, spaces, dashes, dots, etc.
+            function normalizeIndianMobile(raw) {
+                let d = String(raw || "").replace(/\D/g, ""); // digits only
+                if (d.length >= 12 && d.startsWith("91")) d = d.slice(2); // +91 / 91 prefix
+                if (d.length >= 11 && d.startsWith("0")) d = d.slice(1);  // leading 0
+                return d;
+            }
+            function formatAadhaar(raw) {
+                return String(raw || "").replace(/\D/g, "").slice(0, 12).replace(/(\d{4})(?=\d)/g, "$1 ");
+            }
+            function isValidIndianMobile(d) { return /^[6-9][0-9]{9}$/.test(d); }
+            function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+            function isValidGST(v) { return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/i.test(v); }
+            // Aadhaar: 12 digits, must not start with 0/1, and must pass the Verhoeff checksum.
+            function isValidAadhaar(v) {
+                const s = String(v || "").replace(/\D/g, "");
+                if (!/^[2-9][0-9]{11}$/.test(s)) return false;
+                const d = [
+                    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5], [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+                    [3, 4, 0, 1, 2, 8, 9, 5, 6, 7], [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+                    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3], [8, 7, 6, 5, 9, 3, 2, 1, 0, 4], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+                ];
+                const p = [
+                    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4], [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+                    [8, 9, 1, 6, 0, 4, 3, 5, 2, 7], [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+                    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]
+                ];
+                const digits = s.split("").map(Number);
+                let c = 0;
+                for (let i = 0; i < digits.length; i++) {
+                    c = d[c][p[i % 8][digits[digits.length - 1 - i]]];
+                }
+                return c === 0;
+            }
+
+            // ---- Auto-fix & live-format on input / blur / autofill ----
+            const mobileField = document.getElementById("Mobile");
+            const aadhaarField = document.getElementById("Aadhaar");
+            if (mobileField) {
+                ["input", "change", "blur"].forEach(ev =>
+                    mobileField.addEventListener(ev, () => {
+                        mobileField.value = normalizeIndianMobile(mobileField.value);
+                    })
+                );
+            }
+            if (aadhaarField) {
+                ["input", "change"].forEach(ev =>
+                    aadhaarField.addEventListener(ev, () => {
+                        aadhaarField.value = formatAadhaar(aadhaarField.value);
+                    })
+                );
+            }
+
             form.addEventListener("submit", function (e) {
                 e.preventDefault();
                 let isValid = true;
@@ -830,22 +890,28 @@
                 const name = document.getElementById("FullName").value.trim();
                 const company = document.getElementById("CompanyName").value.trim();
                 const customerType = document.getElementById("CustomerType").value;
-                const mobile = document.getElementById("Mobile").value.trim();
+                const mobile = normalizeIndianMobile(document.getElementById("Mobile").value);
                 const email = document.getElementById("Email").value.trim();
                 const gst = document.getElementById("GST").value.trim();
                 const address = document.getElementById("Address").value.trim();
-
-                const mobileRegex = /^[0-9]{10}$/;
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/i;
+                const aadhaar = aadhaarField ? aadhaarField.value.trim() : "";
 
                 if (!name) { setError("FullName", true); isValid = false; } else { setError("FullName", false); }
                 if (!company) { setError("CompanyName", true); isValid = false; } else { setError("CompanyName", false); }
                 if (!customerType) { setError("CustomerType", true); isValid = false; } else { setError("CustomerType", false); }
-                if (!mobileRegex.test(mobile)) { setError("Mobile", true); isValid = false; } else { setError("Mobile", false); }
-                if (!emailRegex.test(email)) { setError("Email", true); isValid = false; } else { setError("Email", false); }
-                if (!gstRegex.test(gst)) { setError("GST", true); isValid = false; } else { setError("GST", false); }
+
+                if (!isValidIndianMobile(mobile)) {
+                    setError("Mobile", true); isValid = false;
+                } else {
+                    document.getElementById("Mobile").value = mobile;
+                    setError("Mobile", false);
+                }
+                if (!isValidEmail(email)) { setError("Email", true); isValid = false; } else { setError("Email", false); }
+                if (!isValidGST(gst)) { setError("GST", true); isValid = false; } else { setError("GST", false); }
                 if (!address) { setError("Address", true); isValid = false; } else { setError("Address", false); }
+                if (aadhaarField) {
+                    if (aadhaar && !isValidAadhaar(aadhaar)) { setError("Aadhaar", true); isValid = false; } else { setError("Aadhaar", false); }
+                }
 
                 // Cart Validation
                 const selectedProducts = selectedProductsContainer.querySelectorAll(".product-card");
