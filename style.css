@@ -646,6 +646,11 @@
         .slide-para {
             font-weight: 500;
             font-size: 20px;
+            color: #ffffff !important;
+        }
+        a:has(> .slide-para) {
+            color: #ffffff !important;
+            text-decoration: none;
         }
 
         .slide-button {
