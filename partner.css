@@ -36,14 +36,23 @@
 .brand-logos {
     display: flex;
     justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px;
+}
+
+.brand-logos a {
+    flex-shrink: 0;
 }
 
 .brand-logos a img {
-    width: 100%;
-    max-width: 140px;
-    height: 70px;
+    width: auto;
+    max-width: 150px;
+    max-height: 70px;
+    height: auto;
+    object-fit: contain;
     transition: transform 0.3s;
 }
 
