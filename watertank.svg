@@ -1,7 +1,0 @@
-<svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M5 7H19V19H5V7Z" stroke="black" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M7 7V4C7 3.44772 7.44772 3 8 3H16C16.5523 3 17 3.44772 17 4V7" stroke="black" stroke-width="2"/>
-  <path d="M3 19H21" stroke="black" stroke-width="2" stroke-linecap="round"/>
-  <path d="M9 11H15" stroke="black" stroke-width="2" stroke-linecap="round"/>
-  <path d="M9 15H15" stroke="black" stroke-width="2" stroke-linecap="round"/>
-</svg>
