@@ -1199,6 +1199,11 @@
         .shiva-inline-text-highlight {
             color: var(--gold);
             font-weight: 700;
+            text-decoration: none;
+        }
+
+        .shiva-inline-text-highlight:hover {
+            text-decoration: underline;
         }
 
         /* --------------------------------------------------------award section------------------------------------------------------------ */
