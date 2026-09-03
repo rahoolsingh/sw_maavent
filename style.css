@@ -1134,35 +1134,53 @@
         }
 
 
-        .brand-slider {
-            width: 100%;
-            overflow: hidden;
-            background-color: #fff;
-            padding: 20px 0;
-            position: relative;
-            max-width: 1100px;
-        }
-
-        .slider-track {
+        .brand-logos {
             display: flex;
-            gap: 30px;
-            width: calc(100% + 100px);
-            animation: scrollLoop 5s linear infinite;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6px 0;
         }
 
-        .slider-track img {
-            width: 150px;
+        .brand-logos-track {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 32px;
+            padding-right: 32px;
+            flex-shrink: 0;
+            animation: brandLogosScroll 20s linear infinite;
+        }
+
+        .brand-logos:hover .brand-logos-track {
+            animation-play-state: paused;
+        }
+
+        .brand-logos-track a {
+            flex-shrink: 0;
+        }
+
+        .brand-logos a img {
             height: 60px;
-            object-fit: fill;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s;
         }
 
-        @keyframes scrollLoop {
+        .brand-logos a img:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes brandLogosScroll {
             from {
                 transform: translateX(0);
             }
 
             to {
-                transform: translateX(-50%);
+                transform: translateX(-100%);
             }
         }
 
