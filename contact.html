@@ -149,13 +149,22 @@
             <div class="new-contact-form">
                 <h2 class="new-contact-title">Send a Message</h2>
                 <form id="new-contact-form">
-                    <input type="text" class="new-contact-input" name="name" id="name" placeholder="Your Name" required>
-                    <input type="email" class="new-contact-input" name="email" id="email" placeholder="Your Email"
-                        required>
-                    <input type="tel" class="new-contact-input" name="phone" id="phone" placeholder="Your 10-digit Mobile Number"
-                        inputmode="numeric" autocomplete="tel-national">
-                    <textarea class="new-contact-textarea" name="message" id="message" rows="4"
-                        placeholder="Your Message" required></textarea>
+                    <div class="form-field">
+                        <label for="name">Full Name *</label>
+                        <input type="text" class="new-contact-input" name="name" id="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email Address *</label>
+                        <input type="email" class="new-contact-input" name="email" id="email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" class="new-contact-input" name="phone" id="phone" inputmode="numeric" autocomplete="tel-national">
+                    </div>
+                    <div class="form-field">
+                        <label for="message">Message *</label>
+                        <textarea class="new-contact-textarea" name="message" id="message" rows="4" required></textarea>
+                    </div>
                     <button type="submit" class="new-contact-btn">Send Message</button>
                 </form>
                 <div class="alert-popup" id="alert-popup">
@@ -170,7 +179,7 @@
     <section class="newsletter-container">
         <h1>Subscribe to our Newsletter</h1>
         <form action="">
-            <input type="email" placeholder="Enter your email" required>
+            <input type="email" name="newsletter-email" id="newsletter-email" aria-label="Email Address" required>
             <button type="submit">Subscribe</button>
         </form>
     </section>

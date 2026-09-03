@@ -1888,6 +1888,24 @@
         }
 
 
+                /* Form field wrappers with visible labels */
+        .new-contact-form .form-field {
+            margin-bottom: 14px;
+        }
+
+        .new-contact-form .form-field label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 6px;
+        }
+
+        .new-contact-form .form-field input,
+        .new-contact-form .form-field textarea {
+            margin-bottom: 0;
+        }
+
         /* Form Inputs */
         .new-contact-input,
         .new-contact-textarea {
