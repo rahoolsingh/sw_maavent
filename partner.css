@@ -4,6 +4,16 @@
     margin: auto;
     padding: 20px;
     text-align: center;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+.partner-brands {
+    overflow: hidden;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    position: relative;
 }
 
 .partner-container h2 {
@@ -32,13 +42,16 @@
     font-size: 1.2rem;
 }
 
-/* Partner Brands */
+/* Partner Brands - prevent horizontal page scroll */
 .brand-logos {
     display: flex;
     align-items: center;
     overflow: hidden;
     width: 100%;
+    max-width: 100%;
     padding: 6px 0;
+    box-sizing: border-box;
+    position: relative;
 }
 
 .brand-logos-track {
@@ -473,6 +486,63 @@
     .reverse {
         flex-direction: column;
     }
+}
+
+/* Partner page mobile responsiveness - fix overflow and card layout */
+@media (max-width: 900px) {
+    .brand-section {
+        margin: 20px auto;
+        padding: 12px;
+    }
+    .brand-card {
+        padding: 24px 18px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+    .brand-card { animation: none; }
+    .brand-title { font-size: 22px; }
+    .brand-description { font-size: 14.5px; text-align: left; line-height: 1.6; }
+    .brand-productIcon { gap: 14px; min-height: auto; }
+    .brand-icon { padding: 12px 0; gap: 8px; }
+    .brand-icon img { width: 60px !important; height: 60px !important; }
+    .brand-icon p { font-size: 14px; }
+    .brand-download { font-size: 16px; margin-top: 14px; }
+    .partner-container { padding: 16px; }
+    .partner-container h2 { font-size: 1.6rem; }
+}
+
+@media (max-width: 600px) {
+    .partner-container h2 { font-size: 1.4rem; }
+    .brand-logos a img { height: 44px; }
+    .brand-logos-track { gap: 20px; padding-right: 20px; animation-duration: 20s; }
+    .brand-card { padding: 20px 14px; }
+    .brand-productIcon { gap: 12px; justify-content: center; }
+    .brand-icon { padding: 8px 0; }
+    .brand-icon img { width: 56px !important; height: 56px !important; }
+    .bathware-section, .electricals-section { padding: 32px 15px; margin: 20px 0; }
+    .bathware-section h2, .electricals-section h2 { font-size: 1.6rem; }
+    .categories { padding: 32px 15px; }
+    .categories .section-subtitle { font-size: 1rem; }
+    .category-card { padding: 20px 16px; gap: 20px; }
+    .category-content h3 { font-size: 1.4rem; }
+}
+
+@media (max-width: 480px) {
+    .brand-section { padding: 8px; }
+    .brand-card { padding: 18px 12px; }
+    .brand-title { font-size: 19px; }
+    .brand-description { font-size: 13.5px; }
+    .brand-logos a img { height: 38px; }
+    .brand-logos { padding: 4px 0; }
+    .bathware-container, .electricals-container { gap: 12px; }
+    .bathware-item, .electrical-item { padding: 16px 12px; }
+    .bathware-item img, .electrical-item img { width: 60px; height: 60px; }
+}
+
+@media (max-width: 360px) {
+    .brand-card { padding: 16px 10px; }
+    .brand-productIcon { gap: 10px; }
+    .brand-icon img { width: 52px !important; height: 52px !important; }
 }
 /* ------------------------------------------------------------------catalogs section---------------------------------------------- */
 .catalogs{
