@@ -184,6 +184,7 @@
                     <li><a href="contact.html">Contact Us</a></li>
                     <li><a href="place-order.html">Place Order</a></li>
                     <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="refund-policy.html">Refund Policy</a></li>
                 </ul>
             </nav>
 
@@ -207,55 +208,7 @@
             <i class="fas fa-arrow-up"></i>
         </button>
     </div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const scrollToTopBtn = document.getElementById('scrolltop');
-            window.addEventListener('scroll', function () {
-                if (window.scrollY > 200) {
-                    scrollToTopBtn.style.display = 'block';
-                } else {
-                    scrollToTopBtn.style.display = 'none';
-                }
-            });
-
-            scrollToTopBtn.addEventListener('click', function () {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const menuToggle = document.querySelector(".menu-toggle");
-            const menu = document.querySelector(".header-menu");
-
-            menuToggle.addEventListener("click", function () {
-                menu.classList.toggle("active");
-                menuToggle.classList.toggle("active");
-            });
-        });
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const scrollToTopBtn = document.getElementById('scrolltop');
-            window.addEventListener('scroll', function () {
-                if (window.scrollY > 200) {
-                    scrollToTopBtn.style.display = 'block';
-                } else {
-                    scrollToTopBtn.style.display = 'none';
-                }
-            });
-
-            scrollToTopBtn.addEventListener('click', function () {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-    </script>
+    <script src="script.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             if (window.location.hash) {
