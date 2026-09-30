@@ -2109,6 +2109,19 @@
             color: var(--dark-gray);
         }
 
+        /* make email links visibly identifiable as links */
+        .new-contact-details a[href^="mailto:"] {
+            color: var(--primary-red);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            word-break: break-all;
+            transition: color .25s ease;
+        }
+
+        .new-contact-details a[href^="mailto:"]:hover {
+            color: var(--dark-red);
+        }
+
         /* Titles */
         .new-contact-title {
             font-size: 1.6rem;
